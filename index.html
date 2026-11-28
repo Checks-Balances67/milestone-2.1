@@ -1,51 +1,43 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Milestone 2.1 — Styled Page</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A thoughtfully designed, accessible project portfolio.">
+  <title>Home | Milestone 2.1</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header id="main-header">
-    <div class="header-container">
-      <div class="logo">Milestone 2.1</div>
-      <nav aria-label="Primary navigation">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="Milestone 2.1 home">Milestone <span>2.1</span></a>
+      <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="#overview">Overview</a></li>
-          <li><a href="#features">Features</a></li>
+          <li><a aria-current="page" href="index.html">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="about.html">About / Contact</a></li>
         </ul>
       </nav>
     </div>
   </header>
-
-  <main>
-    <section class="hero" id="overview">
-      <h1>Thoughtful Design, Clearly Built</h1>
-      <p>A polished responsive page demonstrating selectors, layout, color, and the CSS box model.</p>
+  <main id="main">
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">A small portfolio with a clear purpose</p>
+      <h1 id="page-title">Thoughtful design, clearly built.</h1>
+      <p class="intro">Welcome to Milestone 2.1, a responsive portfolio built around readable content, considered color, and accessible interactions.</p>
+      <a class="button" href="projects.html">Explore the projects</a>
     </section>
-
-    <section class="content-section" id="features">
-      <h2>Project Features</h2>
+    <section class="content-section" aria-labelledby="features-title">
+      <p class="eyebrow">The approach</p>
+      <h2 id="features-title">Designed for people</h2>
       <div class="card-grid">
-        <article class="card">
-          <h3>Responsive Layout</h3>
-          <p>The grid adapts from one column to three as the viewport grows.</p>
-        </article>
-        <article class="card">
-          <h3>Box Model</h3>
-          <p>Margins create separation, padding provides breathing room, and borders define edges.</p>
-        </article>
-        <article class="card">
-          <h3>Intentional Palette</h3>
-          <p>Green and deep blue accents pair with strong neutral backgrounds and text.</p>
-        </article>
+        <article class="card"><span class="card-number" aria-hidden="true">01</span><h3>Responsive layout</h3><p>Flexible layouts adapt from a single column on small screens to a three-column project grid on wide screens.</p></article>
+        <article class="card"><span class="card-number" aria-hidden="true">02</span><h3>Accessible by default</h3><p>Semantic landmarks, visible keyboard focus, descriptive labels, and high-contrast colors make the site easier to use.</p></article>
+        <article class="card"><span class="card-number" aria-hidden="true">03</span><h3>Consistent visual system</h3><p>A shared palette, spacing scale, and repeated card treatment bring a calm, coherent feel to every page.</p></article>
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <p>&copy; 2026 Milestone 2.1</p>
-  </footer>
+  <footer class="site-footer"><p>© 2026 Milestone 2.1</p><a href="about.html">Get in touch</a></footer>
 </body>
 </html>

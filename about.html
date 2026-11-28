@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn about Milestone 2.1 and send a message using the accessible contact form.">
+  <title>About / Contact | Milestone 2.1</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="logo" href="index.html" aria-label="Milestone 2.1 home">Milestone <span>2.1</span></a>
+      <nav aria-label="Main navigation"><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="projects.html">Projects</a></li><li><a aria-current="page" href="about.html">About / Contact</a></li></ul></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-heading" aria-labelledby="page-title"><p class="eyebrow">About this project</p><h1 id="page-title">Good design makes room for everyone.</h1><p class="intro">Milestone 2.1 is a learning project focused on accessible foundations and intentional visual design.</p></section>
+    <section class="contact-layout content-section" aria-labelledby="contact-title">
+      <div class="contact-copy"><h2 id="contact-title">Contact</h2><p>Have a question or some feedback? Use the form to send a message. Fields marked “required” must be completed.</p><p class="small-note">This demo validates your entries in the browser; it does not send or store messages.</p></div>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div id="form-errors" class="error-summary" role="alert" aria-live="assertive" tabindex="-1" hidden></div>
+        <p id="required-note" class="small-note">All fields are required.</p>
+        <div class="field"><label for="name">Name <span>(required)</span></label><input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error"><p class="field-error" id="name-error" hidden></p></div>
+        <div class="field"><label for="email">Email address <span>(required)</span></label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="field-error" id="email-error" hidden></p></div>
+        <fieldset class="field"><legend>What is your message about? <span>(required)</span></legend><div class="radio-option"><input id="topic-feedback" name="topic" type="radio" value="feedback" required><label for="topic-feedback">Project feedback</label></div><div class="radio-option"><input id="topic-question" name="topic" type="radio" value="question"><label for="topic-question">A question</label></div><p class="field-error" id="topic-error" hidden></p></fieldset>
+        <div class="field"><label for="message">Message <span>(required)</span></label><textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea><p class="field-error" id="message-error" hidden></p></div>
+        <button class="button" type="submit">Review message</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer"><p>© 2026 Milestone 2.1</p><a href="index.html">Back to home</a></footer>
+</body>
+</html>
