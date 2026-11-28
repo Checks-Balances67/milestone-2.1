@@ -1,5 +1,24 @@
 (() => {
   const form = document.getElementById('contact-form');
+
+  // A keyboard-operable show/hide interaction for the contact-page note.
+  const note = document.querySelector('.contact-copy .small-note');
+  if (note) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'button note-toggle';
+    toggle.textContent = 'Hide form note';
+    toggle.setAttribute('aria-expanded', 'true');
+    note.before(toggle);
+
+    toggle.addEventListener('click', () => {
+      const willShow = note.hidden;
+      note.hidden = !willShow;
+      toggle.textContent = willShow ? 'Hide form note' : 'Show form note';
+      toggle.setAttribute('aria-expanded', String(willShow));
+    });
+  }
+
   if (!form) return;
 
   const controls = {
@@ -67,10 +86,20 @@
 
   Object.entries(controls).forEach(([key, control]) => {
     control.addEventListener('input', () => {
-      if (control.getAttribute('aria-invalid') === 'true') clearError(control, document.getElementById(`${key}-error`));
+      if (control.getAttribute('aria-invalid') === 'true') {
+        clearError(control, document.getElementById(`${key}-error`));
+        // Remove the stale summary; remaining inline errors stay visible.
+        errors.replaceChildren();
+        errors.hidden = true;
+      }
     });
   });
   form.querySelectorAll('input[name="topic"]').forEach((radio) => {
-    radio.addEventListener('change', () => { topicError.hidden = true; topicError.textContent = ''; });
+    radio.addEventListener('change', () => {
+      topicError.hidden = true;
+      topicError.textContent = '';
+      errors.replaceChildren();
+      errors.hidden = true;
+    });
   });
 })();
