@@ -7,6 +7,8 @@
     toggle.className = 'button note-toggle';
     toggle.textContent = 'Hide form note';
     toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-controls', 'contact-form-note');
+    note.id = 'contact-form-note';
     note.before(toggle);
 
     toggle.addEventListener('click', () => {
@@ -15,6 +17,35 @@
       toggle.textContent = willShow ? 'Hide form note' : 'Show form note';
       toggle.setAttribute('aria-expanded', String(willShow));
     });
+  }
+
+  // Bonus interaction: load live repository details from GitHub's public API.
+  const contactCopy = document.querySelector('.contact-copy');
+  if (contactCopy) {
+    const card = document.createElement('article');
+    card.className = 'card';
+    const heading = document.createElement('h3');
+    heading.textContent = 'Live project details';
+    const details = document.createElement('p');
+    details.setAttribute('role', 'status');
+    details.setAttribute('aria-live', 'polite');
+    details.textContent = 'Loading live repository details…';
+    card.append(heading, details);
+    contactCopy.append(card);
+
+    fetch('https://api.github.com/repos/Checks-Balances67/milestone-2.1', {
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then((response) => {
+        if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+        return response.json();
+      })
+      .then((repository) => {
+        details.textContent = `${repository.name}: ${repository.stargazers_count} stars, ${repository.forks_count} forks, and ${repository.open_issues_count} open issues.`;
+      })
+      .catch(() => {
+        details.textContent = 'Live repository details are unavailable right now. Please try again later.';
+      });
   }
 
   const form = document.querySelector('#contact-form');
