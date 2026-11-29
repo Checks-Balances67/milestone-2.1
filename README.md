@@ -37,7 +37,19 @@ I checked the site’s main text and interactive color pairs using the WCAG rela
 - Error summary text `#721717` on pale red `#fff3f1`: **10.44:1**
 - Focus outline `#8a4b08` on white `#ffffff`: **6.92:1**
 
-All of these text and interface pairs meet WCAG AA. The normal-text pairs exceed 4.5:1, and the focus outline exceeds 3:1 for non-text contrast. The ratios were also checked with WebAIM's contrast calculations in mind, and the deployed pages were run through WAVE for additional accessibility validation.
+All of these text and interface pairs meet WCAG AA. The normal-text pairs exceed 4.5:1, and the focus outline exceeds 3:1 for non-text contrast.
+
+## JavaScript interactions
+
+The contact page (`about.html`) loads `form.js` and includes these keyboard-accessible, no-reload interactions:
+
+- **Show/hide note:** A button toggles the contact-form information note. Its accessible name, `aria-expanded`, and controlled element update with its state.
+- **Contact form validation:** Submitting incomplete or invalid fields is prevented. Inline messages and an announced error summary appear in the page, invalid controls are identified, and the messages and summary update when fields are corrected. The summary links to the relevant controls.
+- **Live repository details (bonus):** A `fetch()` request displays public GitHub repository stats; loading and failure states are announced accessibly, and the request has error handling.
+
+## Reflection
+
+Building these interactions changed how I think about accessibility: a control is not finished just because it works with a mouse. The show/hide note taught me to make the control’s state clear both visually and to assistive technology, using a real button, `aria-expanded`, and a connection to the content it controls. Form validation made me consider the whole recovery process, not only detecting an error. People need to understand what went wrong, find the field, and know when they have fixed it, so the page presents linked, readable messages and updates them as the user edits. Keeping the feedback in the document also avoids disruptive alert boxes. The live repository card introduced a different challenge: network requests can be slow or fail, so the interface needs an honest loading message, a useful error state, and accessible announcements. I learned that progressive, understandable feedback matters as much as the happy path. Testing by keyboard and imagining a screen-reader user’s experience helped me see how small implementation choices affect independence and confidence.
 
 ## Run locally
 
